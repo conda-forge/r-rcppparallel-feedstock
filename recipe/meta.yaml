@@ -12,7 +12,7 @@ source:
   sha256: 6d076439020f64f502552ae924e93f62b6fefd2bb5c193987751dc7a48826ebc
 
 build:
-  number: 0
+  number: 1
   rpaths:
     - lib/R/lib/
     - lib/
@@ -27,12 +27,9 @@ build:
 requirements:
   build:
     - cross-r-base {{ r_base }}  # [build_platform != target_platform]
-    - {{ compiler('c') }}          # [not win]
-    - {{ stdlib("c") }}            # [not win]
-    - {{ compiler('cxx') }}        # [not win]
-    - {{ compiler('m2w64_c') }}    # [win]
-    - {{ compiler('m2w64_cxx') }}  # [win]
-    - {{ stdlib("m2w64_c") }}      # [win]
+    - {{ compiler('c') }}
+    - {{ stdlib("c") }}
+    - {{ compiler('cxx') }}
     - {{ posix }}filesystem        # [win]
     - {{ posix }}sed
     - {{ posix }}grep              # [win]
@@ -46,10 +43,10 @@ requirements:
     - cmake                        # [win]
   host:
     - r-base
-    - tbb-devel                    # [not win]
+    - tbb-devel
   run:
     - r-base
-    - tbb-devel                    # [not win]
+    - tbb-devel
     # try to guarantee symbolic links that RcppParallel creates
     # see https://github.com/conda-forge/r-rcppparallel-feedstock/issues/40
     - {{ pin_compatible('tbb', max_pin='x.x') }}  # [not win]
